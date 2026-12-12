@@ -1,4 +1,5 @@
 import re
+from io import StringIO
 import sqlite3
 from pathlib import Path
 from datetime import datetime
@@ -41,7 +42,7 @@ def parse_one(etf):
         raise ValueError(f"{etf}: 找不到持股明細資料日期，可能來源頁面格式已變更")
     report_date = f"{int(match.group(1)):04d}-{int(match.group(2)):02d}-{int(match.group(3)):02d}"
 
-    tables = pd.read_html(response.text)
+    tables = pd.read_html(StringIO(response.text))
     chosen = None
     for table in tables:
         cols = [str(c) for c in table.columns]
